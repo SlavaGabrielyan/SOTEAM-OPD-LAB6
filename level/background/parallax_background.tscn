@@ -154,3 +154,6 @@ scale = Vector2(1.2, 1.2)
 texture = ExtResource("6")
 region_enabled = true
 region_rect = Rect2(0, 0, 2048, 251.104)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=946398853]
+color = Color(0.28235295, 0.28235295, 0.5019608, 1)

@@ -63,6 +63,17 @@ _data = {
 &"move": SubResource("2")
 }
 
+[sub_resource type="Gradient" id="Gradient_b7y0n"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tv7ir"]
+gradient = SubResource("Gradient_b7y0n")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="Level" type="Node2D" unique_id=2024542873]
 process_mode = 1
 
@@ -1720,4 +1731,80 @@ texture = ExtResource("17")
 z_index = -2
 position = Vector2(72, 639)
 scale = Vector2(0.5, 0.5)
+texture = ExtResource("17")
+
+[node name="Enviroment" type="Node2D" parent="." unique_id=1705119170]
+scale = Vector2(0.993577, 1.0096004)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Enviroment" unique_id=269305190]
+color = Color(0.57254905, 0.57254905, 0.7882353, 1)
+
+[node name="LanternLight" type="PointLight2D" parent="Enviroment" unique_id=206669468]
+position = Vector2(-2, 84)
+scale = Vector2(0.9786907, 1.0624331)
+color = Color(1, 0.7058824, 0.36078432, 1)
+energy = 1.2
+texture = SubResource("GradientTexture2D_tv7ir")
+texture_scale = 0.8
+
+[node name="LanternLight2" type="PointLight2D" parent="Enviroment" unique_id=79433422]
+position = Vector2(281, 45)
+color = Color(1, 0.7058824, 0.36078432, 1)
+energy = 1.2
+texture = SubResource("GradientTexture2D_tv7ir")
+texture_scale = 0.8
+
+[node name="LanternLight3" type="PointLight2D" parent="Enviroment" unique_id=662440203]
+position = Vector2(577, 609)
+color = Color(1, 0.7058824, 0.36078432, 1)
+energy = 1.2
+texture = SubResource("GradientTexture2D_tv7ir")
+texture_scale = 0.8
+
+[node name="LanternLight4" type="PointLight2D" parent="Enviroment" unique_id=81698401]
+position = Vector2(1016, -26)
+color = Color(1, 0.7058824, 0.36078432, 1)
+energy = 1.2
+texture = SubResource("GradientTexture2D_tv7ir")
+texture_scale = 0.8
+
+[node name="LanternLight5" type="PointLight2D" parent="Enviroment" unique_id=574859845]
+position = Vector2(-330, -39)
+color = Color(1, 0.7058824, 0.36078432, 1)
+energy = 1.2
+texture = SubResource("GradientTexture2D_tv7ir")
+texture_scale = 0.8
+
+[node name="LanternLight6" type="PointLight2D" parent="Enviroment" unique_id=975153272]
+position = Vector2(131, 602)
+color = Color(1, 0.7058824, 0.36078432, 1)
+energy = 1.2
+texture = SubResource("GradientTexture2D_tv7ir")
+texture_scale = 0.8
+
+[node name="LanternLight7" type="PointLight2D" parent="Enviroment" unique_id=465412430]
+position = Vector2(191, 446)
+color = Color(1, 0.7058824, 0.36078432, 1)
+energy = 1.2
+texture = SubResource("GradientTexture2D_tv7ir")
+texture_scale = 0.8
+
+[node name="Tree1" type="Sprite2D" parent="Enviroment" unique_id=1971110018]
+position = Vector2(739.7514, 313.9856)
+scale = Vector2(1.0064645, 0.99049085)
+texture = ExtResource("14")
+
+[node name="Fern1" type="Sprite2D" parent="Enviroment" unique_id=1901010112]
+position = Vector2(351.2561, 628.9617)
+scale = Vector2(1.0064645, 0.99049085)
+texture = ExtResource("19")
+
+[node name="Bush1" type="Sprite2D" parent="Enviroment" unique_id=339577248]
+position = Vector2(521.3486, 187.20277)
+scale = Vector2(1.0064645, 0.99049085)
+texture = ExtResource("16")
+
+[node name="Rock1" type="Sprite2D" parent="Enviroment" unique_id=1401083141]
+position = Vector2(536.44556, 192.15523)
+scale = Vector2(1.0064645, 0.99049085)
 texture = ExtResource("17")
