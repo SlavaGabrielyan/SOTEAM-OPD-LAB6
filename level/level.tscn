@@ -1242,6 +1242,15 @@ position = Vector2(30, 0)
 [node name="Coin3" parent="Coins/CoinsHorizontal3" unique_id=1901464003 instance=ExtResource("4")]
 position = Vector2(60, 0)
 
+[node name="Coin4" parent="Coins/CoinsHorizontal3" unique_id=1003195051 instance=ExtResource("4")]
+position = Vector2(-32, 263)
+
+[node name="Coin5" parent="Coins/CoinsHorizontal3" unique_id=190728039 instance=ExtResource("4")]
+position = Vector2(-2, 263)
+
+[node name="Coin6" parent="Coins/CoinsHorizontal3" unique_id=1225590678 instance=ExtResource("4")]
+position = Vector2(28, 263)
+
 [node name="CoinsHorizontal2" type="Node2D" parent="Coins" unique_id=1646103014]
 position = Vector2(200, 610)
 
