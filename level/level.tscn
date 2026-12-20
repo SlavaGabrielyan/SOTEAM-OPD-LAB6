@@ -141,7 +141,7 @@ texture = ExtResource("13")
 [node name="g55" type="Sprite2D" parent="Grass" unique_id=185053362]
 z_index = -1
 material = ExtResource("18")
-position = Vector2(206, 67)
+position = Vector2(214, 67)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("13")
 
