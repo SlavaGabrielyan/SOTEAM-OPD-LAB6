@@ -215,7 +215,7 @@ position = Vector2(-30.6589, -6.13176)
 stream = ExtResource("6")
 
 [node name="Cooldown" type="Timer" parent="Sprite2D/Gun" unique_id=232592657]
-wait_time = 0.3
+wait_time = 0.5
 one_shot = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=105488821]
