@@ -1,0 +1,53 @@
+name: Godot CI Build
+
+on:
+  push:
+    branches: [ main, devops ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.8"
+  EXPORT_NAME: "Windows Desktop"
+  PROJECT_PATH: "."
+
+jobs:
+  build-windows:
+    name: Build Windows Desktop
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Godot 4.8 and Export Templates
+        run: |
+          BASE_URL="https://github.com/godotengine/godot/releases/download"
+          wget -q "${BASE_URL}/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q "Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          chmod +x "Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          sudo mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          wget -q "${BASE_URL}/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q "Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -d templates_tmp
+          mv templates_tmp/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+          rm -rf Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip Godot_v${GODOT_VERSION}-stable_export_templates.tpz templates_tmp
+
+      - name: Import Godot project resources
+        run: |
+          mkdir -p build
+          godot --headless --path ${PROJECT_PATH} --import || true
+
+      - name: Export Windows Desktop build
+        run: |
+          godot --headless --path ${PROJECT_PATH} --export-release "${EXPORT_NAME}" build/game.exe
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Platformer2D-Windows-Build
+          path: build/
