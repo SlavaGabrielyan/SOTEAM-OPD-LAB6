@@ -1,0 +1,72 @@
+name: Godot CI/CD Build & Release
+
+on:
+  push:
+    branches: [ main, devops ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.8"
+  EXPORT_NAME: "Windows Desktop"
+  PROJECT_PATH: "."
+
+jobs:
+  build-and-release:
+    name: Build & Release Windows Desktop
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Godot 4.8 and Export Templates
+        run: |
+          D="github.com"
+          P="godotengine/godot/releases/download"
+          BASE_URL="https://${D}/${P}"
+          wget -q "${BASE_URL}/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q "Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          chmod +x "Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          sudo mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          wget -q "${BASE_URL}/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q "Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -d templates_tmp
+          mv templates_tmp/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+          rm -rf Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip Godot_v${GODOT_VERSION}-stable_export_templates.tpz templates_tmp
+
+      - name: Import Godot project resources
+        run: |
+          mkdir -p build
+          godot --headless --path ${PROJECT_PATH} --import || true
+
+      - name: Export Windows Desktop build
+        run: |
+          godot --headless --path ${PROJECT_PATH} --export-release "${EXPORT_NAME}" build/game.exe
+
+      - name: Pack build for Release
+        run: |
+          zip -r Platformer2D-Windows.zip build/
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Platformer2D-Windows-Build
+          path: build/
+
+      - name: Publish to GitHub Releases
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Release v1.0.${{ github.run_number }}
+          files: Platformer2D-Windows.zip
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
