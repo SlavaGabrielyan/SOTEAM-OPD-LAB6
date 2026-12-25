@@ -1350,9 +1350,23 @@ polygon = PackedVector2Array(-170.838, 7.9798, -90.8381, -15.201, 95.0401, -20.2
 z_index = 2
 position = Vector2(544, 355)
 
+[node name="Enemy2" parent="Enemies/Enemy2" unique_id=2012600255 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(-53, -191)
+
+[node name="Enemy2" parent="Enemies/Enemy2/Enemy2" unique_id=1629344175 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(-355, 264)
+
 [node name="Enemy3" parent="Enemies" unique_id=1876798670 instance=ExtResource("2")]
 z_index = 2
-position = Vector2(492, 610)
+position = Vector2(485, 587)
+scale = Vector2(2, 2)
+
+[node name="Enemy3" parent="Enemies/Enemy3" unique_id=1967484785 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(-523.5, -351)
+scale = Vector2(2, 2)
 
 [node name="Enemy4" parent="Enemies" unique_id=1811919475 instance=ExtResource("2")]
 z_index = 2
@@ -1475,7 +1489,7 @@ texture = ExtResource("16")
 [node name="B14" type="Sprite2D" parent="Bushes" unique_id=393576728]
 z_index = -2
 material = ExtResource("18")
-position = Vector2(162, 66)
+position = Vector2(162, 65)
 texture = ExtResource("16")
 
 [node name="B12" type="Sprite2D" parent="Bushes" unique_id=168119611]
@@ -1817,3 +1831,14 @@ texture = ExtResource("16")
 position = Vector2(536.44556, 192.15523)
 scale = Vector2(1.0064645, 0.99049085)
 texture = ExtResource("17")
+[node name="Enemy2" parent="." unique_id=712245199 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(124, 284)
+
+[node name="Enemy2" parent="Enemy2" unique_id=129113137 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(-153, -204)
+
+[node name="Enemy3" parent="." unique_id=1882716297 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(-83, 584)
